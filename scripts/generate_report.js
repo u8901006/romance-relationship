@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const API_BASE = (process.env.NVIDIA_API_BASE || "https://integrate.api.nvidia.com/v1").replace(/\/+$/, "");
-const MODEL_CHAIN = ["nvidia/nemotron-3-ultra-550b-a55b"];
+const MODEL_CHAIN = ["nvidia/nemotron-3.5-lightning-30b-a3b", "nvidia/nemotron-3-ultra-550b-a55b"];
 const MAX_TOKENS = 16384;
 const TIMEOUT_MS = 660000;
 const MAX_RETRIES = 3;
@@ -283,7 +283,7 @@ function generateHtml(analysis) {
   }
 
   const totalCount = topPicks.length + allPapers.length;
-  const modelUsed = analysis._model || "nvidia/nemotron-3-ultra-550b-a55b";
+  const modelUsed = analysis._model || MODEL_CHAIN[0];
 
   return `<!DOCTYPE html>
 <html lang="zh-TW">
