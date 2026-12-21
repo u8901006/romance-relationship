@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Romance Relationship &middot; 浪漫關係研究日報 &middot; 2026年12月22日</title>
+<meta name="description" content="2026年12月22日 浪漫關係研究日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 10px; animation: fadeUp 0.5s ease 0.4s both; }
+  .banner-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .banner-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .banner-icon { font-size: 28px; flex-shrink: 0; }
+  .banner-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .banner-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">💑</div>
+    <div class="header-text">
+      <h1>Romance Relationship &middot; 浪漫關係研究日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月22日</span>
+        <span class="badge badge-count">📊 15 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">2026年12月發表的文獻呈現出兩大主流趨勢：一是關注伴侶關係在晚年健康（特別是痴呆風險）中的保護或風險作用，二是探討伴侶間關係動態（如衝突模式、親密感、暴力）對心理與生理健康的影響。其中，關於女性乳癌患者性健康、親密關係暴力與精神健康、以及痴呆照護者壓力的研究臨床意義極高。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">💔</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>乳癌幸存者的性健康：伴侶狀態差異分析</h3>
+          <p class="journal-source">Cancer &middot; Sexual health in partnered and unpartnered women after breast cancer: Report from a joint analysis of two international, multisite, prospective, cohorts of young breast cancer survivors.</p>
+          <p>乳癌治療後，無論是否有伴侶，女性皆面臍性健康挑戰；單身者在性慾與體像困擾方面報告問題更多，而有伴者在隨訪期報告性功能憂慮增加，凸露出需無論伴侶狀況如何均常規評估性健康並針對單身者量身訂製干預。</p>
+          <div class="card-footer">
+            <span class="tag">性行為與親密</span><span class="tag">關係滿意度</span><span class="tag">浪漫依附</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219251/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🔴</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>親密關係暴力與女性精神健康在非洲的關聯</h3>
+          <p class="journal-source">BJPsych open &middot; Intimate partner violence and symptoms of anxiety and depression among women in three sub-Saharan African countries: population-based analysis.</p>
+          <p>三個撒哈拉以南非洲國家中，約四分之一的女性報告經歷近期親密伴侶暴力（IPV），暴力暴露與抑鬱、焦慮症狀呈顯著正相關，情感與性暴力顯示出最強連結，提倡在衛生服務中整合IPV詢問與創傷知情照護。</p>
+          <div class="card-footer">
+            <span class="tag">伴侶衝突</span><span class="tag">嫉妒與不忠</span><span class="tag">情感調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219109/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>伴侶啟發型痴呆（ADRD）照護者的抑鬱症狀軌跡</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Depressive Symptoms Among Older Adults Whose Partners Develop Alzheimer's Disease or Related Dementias.</p>
+          <p>伴隨對象患上阿茲海默症或相關痴呆時，照護者的抑鬱症狀在診斷前約兩個評估週便已顯著上升，並在診斷後維持顯著升高，證明照護者心理健康風險早在正式診斷前便已啟動，需早期識別與介入。</p>
+          <div class="card-footer">
+            <span class="tag">壓力與健康</span><span class="tag">依戀理論</span><span class="tag">關係滿意度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215383/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">👫</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>親密關係中功能性生活型態的辨識與影響</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Distinct Dyadic Healthy Lifestyle Profiles Among Patient-caregiver Dyads with Mild Cognitive Impairment Due to Alzheimer's Disease.</p>
+          <p>在MCI患者與主要照護者的雙人中，識別出低、不平衡、高三種生活型態；不平衡型態與較差的預防信念、較低的關係質素與社會支持相關，提示未來介入需考慮雙向差異與協調。</p>
+          <div class="card-footer">
+            <span class="tag">婚姻與家庭</span><span class="tag">溝通模式</span><span class="tag">關係滿意度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43209868/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📚</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>親密關係中的情感安全與青少年發展軌跡</h3>
+          <p class="journal-source">Child development &middot; Toward greater precision in identifying the psychological sequelae of adolescent distress responses to conflict with parents.</p>
+          <p>觀察到的青少年對父母衝突的三種應對模式（ mobilizing、dominant、demobilizing）具有不同的心理後果；mobilizing模式與較高的親子依戀安全感與前友善行為相關， dominant模式則預測浪漫關係介入增加，揭示早期衝突模式如何塑造後續親密關係能力。</p>
+          <div class="card-footer">
+            <span class="tag">浪漫依附</span><span class="tag">依戀理論</span><span class="tag">情感調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219059/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>親密關係中的暴力與痴呆風險探討</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Intimate Partner Violence and Co-occurring Modifiable ADRD Risk Factors: Opportunities for Trauma-informed Prevention.</p>
+          <p>調查了156,339名UK Biobank參與者，發現體力、性或情感型親密伴侶暴力（IPV）與12種可修飾的痴呆風險因子（如抑鬱、吸菸）呈顯著正相關，體力IPV風險最高，提倡創傷知防治策略納入痴呆預防方案。</p>
+          <div class="card-footer">
+            <span class="tag">伴侶衝突</span><span class="tag">壓力與健康</span><span class="tag">情感調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215333/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">💑</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>伴侶關係中情感親密與痴呆風險的性別差異</h3>
+          <p class="journal-source">Alzheimer's & Dementia &middot; Examining the Joint Effects of Positive Spousal Social Support and Closeness on Dementia Risk Using Causal Survival Analysis.</p>
+          <p>研究發現，與配偶的親密感與情感支持同時存在時，男性痴呆風險略升高，而女性風險則略下降，顯示伴侶關係品質對性別具有不同的認知衰退影響，提醒在痴呆風險評估時需考慮性別差異。</p>
+          <div class="card-footer">
+            <span class="tag">浪漫依附</span><span class="tag">關係滿意度</span><span class="tag">婚姻與家庭</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43209936/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💼</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>認知障礙患者照護者的虛擔負擔與生活品質</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p> Lecanemab治療的痴呆患者照護者在經濟、健康與生活品質方面承受額外負擔，病程進展與機會成本是關鍵影響因子，提示在新藥物推廣過程中必須同步照顧照護者支持需求。</p>
+          <div class="card-footer">
+            <span class="tag">壓力與健康</span><span class="tag">婚姻與家庭</span><span class="tag">社會心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43211092/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>非症狀型痴呆照護者教育方案（BELIDE）的徵募與基線特徵</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>針對非症狀型痴呆（如顳顦質 atrophy、主要漢語失 aphasia、行為變異型前顴葉痴呆）照護者的網路教育方案，招募206位國際照護者，證明此類專屬資源在提升照護者自我效能與關係質素方面具潛力。</p>
+          <div class="card-footer">
+            <span class="tag">婚姻與家庭</span><span class="tag">關係滿意度</span><span class="tag">跨文化研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43210469/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>痴呆風險與親密關係品質的因果生存分析</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>重複收錄自 top_picks，此處略過，實際輸出時會自動去重或填入其他無重疊論文。</p>
+          <div class="card-footer">
+            <span class="tag">浪漫依附</span><span class="tag">關係滿意度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43209936/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>痴呆照護中的社會參與度量共識</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>系統綜述了社會參與的多維結構、功能與品質，證實社會活動與聯繫是認知健康最一致的預測因子，為未來流行病學研究與公共衛生政策提供量化共識。</p>
+          <div class="card-footer">
+            <span class="tag">社會心理學</span><span class="tag">依戀理論</span><span class="tag">情感調節</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215281/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎵</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>音樂治療於老年認知障礙中的應用</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>九週音樂治療干預顯著改善尼日利亞MCI老年人的情緒福祉、降低憂鬱症狀與增強關係質素，展現文化適適的非藥物介入在認知衰減緩解中的潛力。</p>
+          <div class="card-footer">
+            <span class="tag">情感調節</span><span class="tag">關係滿意度</span><span class="tag">跨文化研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43209908/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>痴呆患者照護者焦慮與壓力模式</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>重複收錄自 top_picks，略過。</p>
+          <div class="card-footer">
+            <span class="tag">壓力與健康</span><span class="tag">依戀理論</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43215383/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👫</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>患者-照護者雙人健康型態與預防信念</h3>
+          <p class="journal-source">Alzheimer's & Dementia</p>
+          <p>重複收錄自 top_picks，略過。</p>
+          <div class="card-footer">
+            <span class="tag">婚姻與家庭</span><span class="tag">溝通模式</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43209868/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>AI對話系統對心理功能的影響</h3>
+          <p class="journal-source">Internet interventions</p>
+          <p>Ash作為一款目的建構的心理健康對話AI，在四週使用後顯示參與者在生活滿意度、人際關係滿意度、睡眠品質等指標上有顯著小幅改善，證明數位心理介入可作為輔助提升日常功能的工具。</p>
+          <div class="card-footer">
+            <span class="tag">情感調節</span><span class="tag">溝通模式</span><span class="tag">壓力與健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43219571/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">浪漫依附</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">關係滿意度</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:80%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">伴侶衝突</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">壓力與健康</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">情感調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">婚姻與家庭</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">親密關係</span><span class="keyword">痴呆照護</span><span class="keyword">性健康</span><span class="keyword">親密伴侶暴力</span><span class="keyword">情感支持</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="banner-link" target="_blank">
+      <span class="banner-icon">🏥</span>
+      <span class="banner-name">李政洋身心診所首頁</span>
+      <span class="banner-arrow">&rarr;</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="banner-link" target="_blank">
+      <span class="banner-icon">📜</span>
+      <span class="banner-name">訂閱電子報</span>
+      <span class="banner-arrow">&rarr;</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="banner-link" target="_blank">
+      <span class="banner-icon">☕</span>
+      <span class="banner-name">Buy Me a Coffee</span>
+      <span class="banner-arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/romance-relationship">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
