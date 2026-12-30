@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Romance Relationship &middot; 浪漫關係研究日報 &middot; 2026年12月31日</title>
+<meta name="description" content="2026年12月31日 浪漫關係研究日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 48px; display: flex; flex-direction: column; gap: 10px; animation: fadeUp 0.5s ease 0.4s both; }
+  .banner-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .banner-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .banner-icon { font-size: 28px; flex-shrink: 0; }
+  .banner-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .banner-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">💑</div>
+    <div class="header-text">
+      <h1>Romance Relationship &middot; 浪漫關係研究日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月31日</span>
+        <span class="badge badge-count">📊 12 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA Nemotron</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻集中探討了依戀樣式、親密關係中的暴力風險、避孕責任分配性別不平等以及AI在伴侶治療中的應用。其中，關於童年逆境與約會暴力的關聯、伴侶關係中避孕責任的性別動態以及AI在情感治療中的整合作為本日的三大亮點。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🔍</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>童年逆境與約會暴力的縱向關聯：元分析</h3>
+          <p class="journal-source">Trauma, violence & abuse &middot; Adverse Childhood Experiences and Dating Violence in Adolescence and Emerging Adulthood: A Meta-Analysis of Longitudinal Studies.</p>
+          <p>童年逆境顯著預測後續約會暴力（無論是施暴或受暴），其風險大小約為1.5倍，並隨著追蹤時間延長而增強。研究凸顯了在預防約會暴力時，必須考慮暴力類型與測量方法的差異。</p>
+          <div class="card-footer">
+            <span class="tag">約會暴力</span><span class="tag">童年逆境</span><span class="tag">縱向研究</span><span class="tag">預防干預</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43256685/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">💡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>伴侶關係中的避孕負擔與性別期待</h3>
+          <p class="journal-source">Perspectives on sexual and reproductive health &middot; Contraceptive Burden in Québec: Qualitative Study of Individual Trajectories and Systemic Obstacles.</p>
+          <p>女性承擔不成比例的避孕責任會產生心理負擔，令其質疑現有安排（A型：不假設責任轉變、B型：抗議但維持現狀、C型：質疑責任歸屬並可能導致關係重組）。核心問題在於制度性的性別期待而非單純藥物副作用。</p>
+          <div class="card-footer">
+            <span class="tag">避孕責任</span><span class="tag">性別平等</span><span class="tag">伴侶關係</span><span class="tag">情感負擔</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43255105/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🤖</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>AI在婚姻家庭治療中的角色重構</h3>
+          <p class="journal-source">Journal of marital and family therapy &middot; Artificial Intelligence and Systemic Therapy: Putting the "Cyber" Back in Cybernetics.</p>
+          <p>提出AI-CMFT雙向反饋模型，將AI視為臨床工具與關係系統中活躍的參與者。文中提出四項訓練擴充：AI基礎素養、內容批判評估、倫理框架與數位監督技能，以應對AI對關係權力、臨床判斷的影響。</p>
+          <div class="card-footer">
+            <span class="tag">AI治療</span><span class="tag">系統理論</span><span class="tag">婚姻治療</span><span class="tag">專業倫理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43255156/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">📏</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>伴侶間親密關係中的再製性霸凌：量規概念討論</h3>
+          <p class="journal-source">Violence against women &middot; Towards Conceptually Robust Measurement of Reproductive Coercion and Abuse: A Qualitative Study With Lived Experience and Professional Experts.</p>
+          <p>透過與真實經驗者與專家的訪談，修飾再製性霸凌量表，以捕捉更具微細與文化特性的策略，強化創傷責任感。研究強調量具必須跨文化靈活，適用於不同收入國家與跨性別社群。</p>
+          <div class="card-footer">
+            <span class="tag">再製性霸凌</span><span class="tag">量具開發</span><span class="tag">創傷責任</span><span class="tag">文化敏感</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43256739/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>頭頸癌患者與看護者的依戀樣式與心理困擾</h3>
+          <p class="journal-source">Psychology & health &middot; Attachment styles and psychological distress in head and neck cancer: a longitudinal study identifying At-risk patients and caregivers.</p>
+          <p>恐懼型與專注型依戀樣式與較高的心理困擾相關，無論是患者還是看護者。雖然隨訪12個月未見顯著變化，但依戀樣式仍是判斷心理調適風險的重要指標。</p>
+          <div class="card-footer">
+            <span class="tag">依戀理論</span><span class="tag">心理困擾</span><span class="tag">患者-看護者</span><span class="tag">長期照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43253608/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>效 Paternal involvement interventions on father-infant bonding: A systematic review and meta-analysis of randomized controlled trials.</h3>
+          <p class="journal-source">Journal of pediatric nursing</p>
+          <p>育兒干預顯著提升父嬰間的情感連結，特別是教育/支持型與皮膚接觸型干預。但研究指出，早期量測效果過大需謹慎解讀，未來需更均質的研究驗證。</p>
+          <div class="card-footer">
+            <span class="tag">育兒</span><span class="tag">父嬰親子</span><span class="tag">メタ分析</span><span class="tag">干預效果</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43253626/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>使用國家暴力死亡報告系統描繪美國親密伴侶謀殺情境（2003-2024）</h3>
+          <p class="journal-source">Journal of interpersonal violence</p>
+          <p>分析了18,862起親密伴侶謀殺案件。發現武器多為槍械，爭吵在男性受害者中較常見，而先前的伴侶間暴力在女性受害者中更為頻繁。種族與性別交叉點顯著影響暴力情境。</p>
+          <div class="card-footer">
+            <span class="tag">親密伴侶謀殺</span><span class="tag">暴力情境</span><span class="tag">種族差異</span><span class="tag">預防政策</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43254975/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>痲疾患者的親密伴侶暴力經驗：自值、孤立與醫療自主權啟影響</h3>
+          <p class="journal-source">Journal of interpersonal violence</p>
+          <p>痲疾患者中約3成有親密伴侶暴力經歷。暴力導致自值受損、雙重孤立以及治療自主權被侵蝕。研究建議將創傷知情護理整合至痲疾照護中，以促進患者自主性。</p>
+          <div class="card-footer">
+            <span class="tag">親密伴侶暴力</span><span class="tag">慢性病</span><span class="tag">創傷知情護理</span><span class="tag">慢性病照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43254986/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📋</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Québec避孕藥負擔的質性研究：個人軌跡與系統性障礙</h3>
+          <p class="journal-source">Perspectives on sexual and reproductive health</p>
+          <p>這篇與 rank 2 的論文主題相同，可能是同一研究或重複錄入。內容探討了女性如何在伴侶關係中協商避孕責任，並指出系統性性別期待是核心障礙。</p>
+          <div class="card-footer">
+            <span class="tag">避孕責任</span><span class="tag">性別平等</span><span class="tag">情侶協商</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43255105/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>LMIC節育疫苗推廣經驗對長效注射型HIV預曝光 prophylasis 的啟示</h3>
+          <p class="journal-source">Journal of global health</p>
+          <p>探討了低收入與中收入國家避孕藥推廣中的促成與阻礙因素（如夥伴反對、副作用、成本與庫存短缺）。發現 LAI-PrEP 推廣的關鍵障礙與避孕藥高度相似，提供寶實施經驗。</p>
+          <div class="card-footer">
+            <span class="tag">HIV預防</span><span class="tag">避孕藥</span><span class="tag">實施經驗</span><span class="tag">系統性障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43256789/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>填充磷碳亞氮微管用於氯amphenicol 便攜感測：實驗評估與DFT見解</h3>
+          <p class="journal-source">Analytica chimica acta</p>
+          <p>開發了一種磷摻雜碳亞氮微管作為氯霉素檢測材料，感測靈敏度高且適合現場使用。研究展示了非金屬摻雜與1D結構工程在環境感測上的協同效應。</p>
+          <div class="card-footer">
+            <span class="tag">環境感測</span><span class="tag">化學檢測</span><span class="tag">DFT計算</span><span class="tag">材料工程</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43254427/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>頭頸癌患者與看護者的依戀樣式與心理困擾</h3>
+          <p class="journal-source">Psychology & health</p>
+          <p>這篇與 rank 5 的論文主題相同，可能是同一研究或重複錄入。內容探討了依戀樣式如何影響患者與看護者的心理困擾軌跡。</p>
+          <div class="card-footer">
+            <span class="tag">依戀理論</span><span class="tag">心理困擾</span><span class="tag">患者-看護者</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43253608/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">浪漫依附</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">關係滿意度</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">伴侶衝突</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">嫉妒與不忠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">分手與失落</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">伴侶治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">性行為與親密</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">約會暴力</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:67%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">荷爾蒙</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">演化心理學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">婚姻與家庭</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">LGBTQ+關係</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社會心理學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">壓力與健康</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">依戀理論</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">育兒與家庭</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">跨文化研究</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">情感調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">溝通模式</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">道德與倫理</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">親密關係</span><span class="keyword">約會暴力</span><span class="keyword">避孕責任</span><span class="keyword">依戀理論</span><span class="keyword">AI治療</span><span class="keyword">再製性霸凌</span><span class="keyword">系統性性別期待</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="banner-link" target="_blank">
+      <span class="banner-icon">🏥</span>
+      <span class="banner-name">李政洋身心診所首頁</span>
+      <span class="banner-arrow">&rarr;</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="banner-link" target="_blank">
+      <span class="banner-icon">📜</span>
+      <span class="banner-name">訂閱電子報</span>
+      <span class="banner-arrow">&rarr;</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="banner-link" target="_blank">
+      <span class="banner-icon">☕</span>
+      <span class="banner-name">Buy Me a Coffee</span>
+      <span class="banner-arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/romance-relationship">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
